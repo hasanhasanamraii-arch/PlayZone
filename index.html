@@ -1,76 +1,543 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#111827" />
-  <link rel="stylesheet" href="/style.css" />
-<head>
-<script src="https://tapi.bale.ai/miniapp.js?3"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#dcefff">
+
+  <title>PlayZone</title>
+
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://tapi.bale.ai/miniapp.js?3"></script>
+
+  <style>
+    /* تنظیمات پایه */
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    body {
+      direction: rtl;
+      font-family: Vazirmatn, Tahoma, sans-serif;
+    }
+
+    #app {
+      width: 100%;
+      min-height: 100dvh;
+    }
+
+    .screen {
+      width: min(100%, 430px);
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 0 0 15px;
+      overflow: visible;
+    }
+
+    /* سربرگ */
+    .topbar {
+      width: auto;
+      height: auto;
+      min-height: 0;
+      margin: 0;
+      padding: 10px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      direction: rtl;
+    }
+
+    .brand {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .logo {
+      width: 100%;
+      height: 100px;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      direction: ltr;
+      white-space: nowrap;
+      font-family: Montserrat, sans-serif;
+      font-size: clamp(43px, 12vw, 62px);
+      font-weight: 900;
+      letter-spacing: -3px;
+      color: #0b1b4d;
+    }
+
+    .logo span {
+      background: linear-gradient(160deg, #00c2f5 15%, #0a3fd0 75%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .topbar-actions {
+      width: 100%;
+      min-height: 65px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      direction: ltr;
+    }
+
+    .topbar .avatar {
+      margin: 0;
+      flex: 0 0 auto;
+    }
+
+    .topbar .avatar img {
+      display: block;
+      width: 54px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .topbar .coins {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 90px;
+      height: 43px;
+      padding: 0 13px;
+      border-radius: 99px;
+      direction: ltr;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .notification-btn {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 12px;
+      color: #54637f;
+    }
+
+    .notification-btn .ic {
+      width: 27px;
+      height: 27px;
+    }
+
+    /* پنل‌ها */
+    .panel {
+      margin: 0 8px 18px;
+      padding: 17px 0;
+      border-radius: 25px;
+    }
+
+    /* خوشامدگویی */
+    .welcome {
+      display: block;
+      width: auto;
+      margin: 0;
+      padding: 0 17px;
+      direction: rtl;
+      text-align: right;
+      line-height: 2;
+    }
+
+    .welcome h2 {
+      display: block;
+      margin: 0 0 7px;
+      padding: 0;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.9;
+      text-align: right;
+    }
+
+    .welcome p {
+      display: block;
+      margin: 0 0 15px;
+      padding: 0;
+      color: #54637f;
+      font-size: 13px;
+      line-height: 2;
+      text-align: right;
+    }
+
+    /* دکمه‌های سریع */
+    .quick-actions {
+      width: auto;
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 9px;
+      margin: 0;
+      padding: 0 14px 5px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+    }
+
+    .quick-actions::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-actions button {
+      flex: 1 0 0;
+      min-width: 0;
+      min-height: 65px;
+      padding: 8px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border-radius: 15px;
+      border: 1px solid #ffffffaa;
+      background: #ffffff75;
+      color: #54637f;
+      text-align: center;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    .quick-actions button span,
+    .quick-actions button i {
+      display: block;
+      font-size: 21px;
+      font-style: normal;
+      line-height: 1.3;
+    }
+
+    .quick-actions button strong {
+      display: block;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .quick-actions .primary {
+      color: white;
+      background: linear-gradient(to left, #0b6fee, #12e3ee);
+      box-shadow: 0 8px 18px #16bdf066;
+    }
+
+    /* عنوان بخش بازی‌ها */
+    .section-header {
+      display: block;
+      width: auto;
+      margin: 0;
+      padding: 0 17px;
+      text-align: right;
+    }
+
+    .section-header h2 {
+      display: block;
+      margin: 0 0 14px;
+      padding: 0;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.8;
+      text-align: right;
+    }
+
+    /* کارت‌های بازی */
+    .games {
+      width: auto;
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 13px;
+      margin: 0 14px;
+      padding: 0;
+      direction: rtl;
+    }
+
+    .games .game-card {
+      width: 100%;
+      min-width: 0;
+      height: auto;
+      min-height: 175px;
+      margin: 0;
+      padding: 10px 7px;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 8px;
+      border-radius: 17px;
+      background: linear-gradient(#e4f2ff, #c9def7);
+      border: 1px solid white;
+      box-shadow: 0 8px 18px #5d93cc33;
+      font-family: Vazirmatn, Tahoma, sans-serif;
+      text-align: center;
+    }
+
+    .games .game-card strong {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      order: 0;
+      font-family: Vazirmatn, Tahoma, sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .games .game-card img {
+      display: block !important;
+      order: 1;
+      width: 120px !important;
+      height: 120px !important;
+      min-width: 0;
+      max-width: 100% !important;
+      margin: 0 auto;
+      padding: 0;
+      object-fit: cover;
+      border-radius: 13px;
+    }
+
+    /* منوی پایین */
+    .bottom-nav {
+      width: auto;
+      min-height: 68px;
+      height: auto;
+      margin: 22px 14px 12px;
+      padding: 8px 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 5px;
+      direction: rtl;
+      border-radius: 99px;
+      background: #e3f2ff;
+      border: 2px solid #8fe3fb;
+      box-shadow: 0 0 16px #67d4ff88;
+    }
+
+    .bottom-nav a {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      position: relative;
+      padding: 4px 2px;
+      text-decoration: none;
+      color: #54637f;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .bottom-nav a .ic {
+      display: block;
+      width: 26px;
+      height: 26px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .bottom-nav a.active,
+    .bottom-nav a.on {
+      color: #0a1440;
+      font-weight: 800;
+    }
+
+    .bottom-nav a small {
+      display: block;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .chat::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 12px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f0303f;
+    }
+
+    /* خط تزئینی طراحی */
+    .home-bar {
+      display: none !important;
+    }
+
+    /* جلوگیری از چسبیدن متن‌ها */
+    .screen h2,
+    .screen p,
+    .screen strong,
+    .screen small {
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    .screen button {
+      font-family: Vazirmatn, Tahoma, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* اندازه موبایل‌های کوچک */
+    @media (max-width: 360px) {
+      .topbar {
+        padding-inline: 12px;
+      }
+
+      .logo {
+        height: 88px;
+        font-size: 43px;
+      }
+
+      .games {
+        gap: 9px;
+        margin-inline: 11px;
+      }
+
+      .games .game-card {
+        min-height: 155px;
+        padding: 8px 5px;
+      }
+
+      .games .game-card img {
+        width: 105px !important;
+        height: 105px !important;
+      }
+
+      .quick-actions {
+        gap: 6px;
+        padding-inline: 10px;
+      }
+    }
+  </style>
+</head>
+
 <body>
   <div id="app">
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-icon">🎮</span>
-        <span>PlayZone</span>
-      </div>
-      <div class="profile">
-        <span>🪙</span>
-        <span id="coins">1,000</span>
-        <span class="avatar">👤</span>
-      </div>
-    </header>
+    <main class="screen">
 
-    <main>
-      <section class="quick-actions">
-  <button id="quickMatch">⚡ بازی سریع</button>
-  <button id="createRoom">＋ ساخت اتاق</button>
-  <button id="joinRoom">🔑 ورود به اتاق </button>
-</section>
+      <header class="topbar">
+        <div class="brand">
+          <h1 class="logo" dir="ltr">
+            <span>PLAY</span>ZONE
+          </h1>
+        </div>
 
-    
+        <div class="topbar-actions">
+          <div class="avatar">
+            <img src="/images/avatar.jpg" alt="پروفایل">
+            <b>سطح ۱</b>
+          </div>
 
-      <section class="games-section">
-        <h2>بازی‌ها</h2>
-        <div class="games-grid">
-          <button class="game-card" data-game="hokm">
-          <img class="game-image" src="/assets/pasoor.png" alt="حکم">
-            <strong>حکم</strong>
-            <small>۴ بازیکن</small>
+          <div class="coins coin-display" role="button" tabindex="0">
+            <span>🪙</span>
+            <span id="coins">1,000</span>
+          </div>
+
+          <button class="notification-btn bell" type="button" aria-label="اعلان‌ها">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+              <path d="M10 21h4"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="panel welcome-panel">
+        <div class="welcome">
+          <h2>به پلی‌زون خوش اومدی!</h2>
+          <p>بازی کن، رقابت کن و لذت ببر.</p>
+        </div>
+
+        <div class="quick-actions actions">
+          <button id="quickMatch" class="quick-btn primary" type="button">
+            <span>⚡</span>
+            <strong>بازی سریع</strong>
           </button>
 
-          <button class="game-card" data-game="ludo">
-            <img class="game-image" src="/assets/ludo.png" alt="منچ">
-            <strong>منچ</strong>
-            <small>۲ تا ۴ بازیکن</small>
+          <button id="createRoom" class="quick-btn" type="button">
+            <span>＋</span>
+            <strong>ساخت اتاق</strong>
           </button>
 
-          <button class="game-card" data-game="uno">
-            <img class="game-image" src="/assets/uno.png" alt="UNO">
-            <strong>اونو</strong>
-            <small>۲ تا ۴ بازیکن</small>
-          </button>
-
-          <button class="game-card" data-game="backgammon">
-           <img class="game-image" src="/assets/backgammon.png" alt="تخته نرد">
-            <strong>تخته‌نرد</strong>
-            <small>۲ بازیکن</small>
+          <button id="joinRoom" class="quick-btn" type="button">
+            <span>↪</span>
+            <strong>ورود به اتاق</strong>
           </button>
         </div>
       </section>
 
-      <section class="bottom-nav">
-        <button class="active">🏠<small>خانه</small></button>
-        <button>👥<small>دوستان</small></button>
-        <button>💬<small>گفت‌وگو</small></button>
-        <button>👤<small>پروفایل</small></button>
+      <section class="panel games-section">
+        <div class="section-header">
+          <h2>بازی‌ها</h2>
+        </div>
+
+        <div class="games">
+
+          <button class="game-card card" data-game="hokm" type="button">
+            <strong>حکم</strong>
+            <img src="/assets/pasoor.png" alt="حکم">
+          </button>
+
+          <button class="game-card card" data-game="ludo" type="button">
+            <strong>منچ</strong>
+            <img src="/assets/ludo.png" alt="منچ">
+          </button>
+
+          <button class="game-card card" data-game="uno" type="button">
+            <strong>اونو</strong>
+            <img src="/assets/uno.png" alt="اونو">
+          </button>
+
+          <button class="game-card card" data-game="backgammon" type="button">
+            <strong>تخته‌نرد</strong>
+            <img src="/assets/backgammon.png" alt="تخته‌نرد">
+          </button>
+
+        </div>
       </section>
+
+      <nav class="bottom-nav">
+  <a href="#" class="nav-item active" data-page="home">
+    <span>🏠</span><small>خانه</small>
+  </a>
+  <a href="#" class="nav-item" data-page="friends">
+    <span>👥</span><small>دوستان</small>
+  </a>
+  <a href="#" class="nav-item" data-page="chat">
+    <span>💬</span><small>گفتگو</small>
+  </a>
+  <a href="#" class="nav-item" data-page="profile">
+    <span>👤</span><small>پروفایل</small>
+  </a>
+  <a href="#" class="nav-item" data-page="store">
+    <span>🛍️</span><small>فروشگاه</small>
+  </a>
+</nav>
+
     </main>
   </div>
 
   <script type="module" src="/main.js"></script>
 </body>
-</html><div class="brand">
-  <span class="brand-icon">🎮</span>
-  <span>PlayZone</span>
-</div>
+</html>
